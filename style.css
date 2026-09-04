@@ -189,11 +189,13 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px;
+  padding: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
   transition: transform .18s, box-shadow .18s, border-color .18s;
 }
 
@@ -203,10 +205,14 @@ body {
   border-color: var(--accent);
 }
 
-.card h3 { margin: 0; font-size: 1.05rem; overflow-wrap: break-word; }
+.card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
 
-.card h3 a { color: var(--text); text-decoration: none; }
-.card h3 a:hover { color: var(--accent); }
+.card:hover h3 { color: var(--accent); }
 
 .card .desc {
   margin: 0;
@@ -219,67 +225,16 @@ body {
   overflow: hidden;
 }
 
-.card .meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: .8rem;
-  color: var(--text-soft);
-}
-
-.card .lang {
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: var(--chip-bg);
-}
-
-.card .topics { display: flex; flex-wrap: wrap; gap: 6px; }
-
-.chip {
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--chip-bg);
-  color: var(--text-soft);
-  font-size: .75rem;
-}
-
-.badge {
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: var(--chip-bg);
-  color: var(--text-soft);
-  font-size: .85rem;
-}
-
-.card .actions {
-  display: flex;
-  gap: 8px;
+.card .cta {
   margin-top: auto;
-  padding-top: 4px;
-}
-
-.btn {
-  flex: 1;
-  text-align: center;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
+  padding-top: 6px;
   font-size: .88rem;
-  transition: background .15s, color .15s, border-color .15s;
+  font-weight: 600;
+  color: var(--accent);
+  transition: transform .18s;
 }
 
-.btn:hover { border-color: var(--accent); color: var(--accent); }
-
-.btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.btn.primary:hover { filter: brightness(1.1); color: #fff; }
+.card:hover .cta { transform: translateX(3px); }
 
 .empty {
   text-align: center;

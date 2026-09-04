@@ -5,31 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
-  <title>RunningShrimp · 项目导航站</title>
   <link rel="stylesheet" href="style.css">
+  <title>学习站点导航 | RunningShrimp</title>
 </head>
 <body>
   <header class="site-header">
-    <h1>🧭 项目导航站</h1>
-    <p class="subtitle">RunningShrimp 的个人项目导航 · 收录近 7 天有更新的仓库</p>
+    <h1>🧭 学习站点导航</h1>
+    <p class="subtitle">精选交互式学习站点 · 统一阅读入口</p>
     <div class="stats" id="stats" role="status"></div>
   </header>
 
   <nav class="toolbar" aria-label="分类导航与搜索">
     <div class="cat-nav" id="catNav"></div>
     <div class="search-wrap">
-      <label for="search" class="visually-hidden">搜索项目</label>
-      <input type="search" id="search" placeholder="搜索名称 / 描述 / 话题…" autocomplete="off">
+      <label for="search" class="visually-hidden">搜索站点</label>
+      <input type="search" id="search" placeholder="搜索感兴趣的主题…" autocomplete="off">
       <span class="result-info" id="resultInfo" aria-live="polite"></span>
     </div>
   </nav>
 
   <main id="main"></main>
 
-  <p class="empty" id="empty" hidden>没有匹配的项目，换个关键词试试？</p>
+  <p class="empty" id="empty" hidden>没有匹配的站点，换个关键词试试？</p>
 
   <footer class="site-footer">
-    <p>由自动化流水线生成 · <a href="https://github.com/RunningShrimp" target="_blank" rel="noopener">@RunningShrimp</a></p>
+    <p>© 2026 <a href="https://github.com/RunningShrimp" target="_blank" rel="noopener">RunningShrimp</a> · 学习站点合集</p>
   </footer>
 
   <script src="data.js"></script>
@@ -43,30 +43,21 @@
 
     // 顶部统计栏
     $('#stats').innerHTML = `
-      <span><strong>${META.total}</strong> 个项目</span>
-      <span><strong>${META.categoryCount}</strong> 个分类</span>
-      <span>数据截止 <time>${esc(META.generatedAt)}</time></span>`;
+      <span><strong>${META.total}</strong> 个站点</span>
+      <span><strong>${META.categoryCount}</strong> 个分类</span>`;
 
+    // 面向读者的卡片：站点标题 + 简介，整卡可点击直达阅读
     function buildCard(s) {
-      const el = document.createElement('article');
+      const el = document.createElement('a');
       el.className = 'card';
-      el.dataset.search = [s.name, s.desc, (s.topics || []).join(' '), s.language]
-        .join(' ').toLowerCase();
-      const chips = (s.topics || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
-      const primary = s.pagesUrl
-        ? `<a class="btn primary" href="${esc(s.pagesUrl)}" target="_blank" rel="noopener">在线访问</a>`
-        : `<span class="badge">未启用 Pages</span>`;
+      el.href = s.pagesUrl || s.repoUrl;
+      el.target = '_blank';
+      el.rel = 'noopener';
+      el.dataset.search = [s.title, s.desc, s.name].join(' ').toLowerCase();
       el.innerHTML = `
-        <h3><a href="${esc(s.pagesUrl || s.repoUrl)}" target="_blank" rel="noopener">${esc(s.name)}</a></h3>
-        <p class="desc">${esc(s.desc)}</p>
-        <div class="meta">
-          <span class="lang">${esc(s.language)}</span>
-          <time datetime="${esc(s.updatedAt)}">${esc(s.updatedAt)}</time>
-        </div>
-        ${chips ? `<div class="topics">${chips}</div>` : ''}
-        <div class="actions">${primary}
-          <a class="btn" href="${esc(s.repoUrl)}" target="_blank" rel="noopener">源码</a>
-        </div>`;
+        <h3>${esc(s.title)}</h3>
+        ${s.desc && s.desc !== s.title ? `<p class="desc">${esc(s.desc)}</p>` : ''}
+        <span class="cta">开始阅读 →</span>`;
       return el;
     }
 
@@ -89,7 +80,7 @@
       $('#catNav').appendChild(link);
     });
 
-    // 搜索实时过滤（名称 / 描述 / topics / 语言）
+    // 搜索实时过滤（标题 / 简介）
     const input = $('#search');
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
@@ -106,7 +97,7 @@
         hits += visible;
       });
       $('#empty').hidden = hits !== 0;
-      $('#resultInfo').textContent = q ? `匹配 ${hits} 个项目` : '';
+      $('#resultInfo').textContent = q ? `匹配 ${hits} 个站点` : '';
     });
   </script>
 </body>
