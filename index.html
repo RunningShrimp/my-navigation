@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+  <title>RunningShrimp · 项目导航站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🧭 项目导航站</h1>
+    <p class="subtitle">RunningShrimp 的个人项目导航 · 收录近 7 天有更新的仓库</p>
+    <div class="stats" id="stats" role="status"></div>
+  </header>
+
+  <nav class="toolbar" aria-label="分类导航与搜索">
+    <div class="cat-nav" id="catNav"></div>
+    <div class="search-wrap">
+      <label for="search" class="visually-hidden">搜索项目</label>
+      <input type="search" id="search" placeholder="搜索名称 / 描述 / 话题…" autocomplete="off">
+      <span class="result-info" id="resultInfo" aria-live="polite"></span>
+    </div>
+  </nav>
+
+  <main id="main"></main>
+
+  <p class="empty" id="empty" hidden>没有匹配的项目，换个关键词试试？</p>
+
+  <footer class="site-footer">
+    <p>由自动化流水线生成 · <a href="https://github.com/RunningShrimp" target="_blank" rel="noopener">@RunningShrimp</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const $ = (s, el = document) => el.querySelector(s);
+
+    function esc(v) {
+      return String(v).replace(/[&<>"']/g, c =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // 顶部统计栏
+    $('#stats').innerHTML = `
+      <span><strong>${META.total}</strong> 个项目</span>
+      <span><strong>${META.categoryCount}</strong> 个分类</span>
+      <span>数据截止 <time>${esc(META.generatedAt)}</time></span>`;
+
+    function buildCard(s) {
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.dataset.search = [s.name, s.desc, (s.topics || []).join(' '), s.language]
+        .join(' ').toLowerCase();
+      const chips = (s.topics || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
+      const primary = s.pagesUrl
+        ? `<a class="btn primary" href="${esc(s.pagesUrl)}" target="_blank" rel="noopener">在线访问</a>`
+        : `<span class="badge">未启用 Pages</span>`;
+      el.innerHTML = `
+        <h3><a href="${esc(s.pagesUrl || s.repoUrl)}" target="_blank" rel="noopener">${esc(s.name)}</a></h3>
+        <p class="desc">${esc(s.desc)}</p>
+        <div class="meta">
+          <span class="lang">${esc(s.language)}</span>
+          <time datetime="${esc(s.updatedAt)}">${esc(s.updatedAt)}</time>
+        </div>
+        ${chips ? `<div class="topics">${chips}</div>` : ''}
+        <div class="actions">${primary}
+          <a class="btn" href="${esc(s.repoUrl)}" target="_blank" rel="noopener">源码</a>
+        </div>`;
+      return el;
+    }
+
+    // 按分类分组渲染
+    const main = $('#main');
+    CATEGORIES.forEach((cat, i) => {
+      const sites = SITES.filter(s => s.category === cat);
+      const sec = document.createElement('section');
+      sec.id = `cat-${i}`;
+      sec.innerHTML = `
+        <h2><a href="#cat-${i}">${esc(cat)}</a><span class="count">${sites.length}</span></h2>
+        <div class="grid"></div>`;
+      const grid = sec.querySelector('.grid');
+      sites.forEach(s => grid.appendChild(buildCard(s)));
+      main.appendChild(sec);
+
+      const link = document.createElement('a');
+      link.href = `#cat-${i}`;
+      link.textContent = `${cat} ${sites.length}`;
+      $('#catNav').appendChild(link);
+    });
+
+    // 搜索实时过滤（名称 / 描述 / topics / 语言）
+    const input = $('#search');
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let hits = 0;
+      document.querySelectorAll('#main section').forEach(sec => {
+        let visible = 0;
+        sec.querySelectorAll('.card').forEach(card => {
+          const show = !q || card.dataset.search.includes(q);
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        sec.hidden = visible === 0;
+        sec.querySelector('.count').textContent = visible;
+        hits += visible;
+      });
+      $('#empty').hidden = hits !== 0;
+      $('#resultInfo').textContent = q ? `匹配 ${hits} 个项目` : '';
+    });
+  </script>
+</body>
+</html>
