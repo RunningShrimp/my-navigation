@@ -1,0 +1,12 @@
+# 学习站点导航 | RunningShrimp
+
+> RunningShrimp 的学习站点导航：收录前端、后端、架构、移动端与 LLM 等领域的 11 个交互式学习站点，支持分类浏览与实时搜索，是全部站点的统一阅读入口。
+
+本站为纯静态中文学习站点，共 1 个页面。以下为内容目录：
+
+## 页面目录
+- [学习站点导航 | RunningShrimp](https://runningshrimp.github.io/my-navigation/)
+
+## 相关链接
+- [全部页面列表（站点地图）](https://runningshrimp.github.io/my-navigation/sitemap.xml)
+- [GitHub 仓库](https://github.com/RunningShrimp/my-navigation)
