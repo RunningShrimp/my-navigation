@@ -185,6 +185,8 @@ body {
   gap: 16px;
 }
 
+.card[hidden] { display: none; }
+
 .card {
   display: flex;
   flex-direction: column;

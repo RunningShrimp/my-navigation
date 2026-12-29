@@ -1,0 +1,163 @@
+[
+  {
+    "category": "前端",
+    "name": "big-front-knowledge",
+    "title": "大前端知识地图",
+    "desc": "按主题查漏补缺，做完自测后回看错题。",
+    "topics": [
+      "frontend",
+      "github-pages",
+      "interactive-learning",
+      "self-assessment"
+    ]
+  },
+  {
+    "category": "前端",
+    "name": "felearn",
+    "title": "前端学习地图",
+    "desc": "沿八个阶段逐步练习，用间隔复习巩固前端基础。",
+    "topics": [
+      "frontend",
+      "github-pages",
+      "interactive-learning",
+      "javascript"
+    ]
+  },
+  {
+    "category": "后端与架构",
+    "name": "backend_knowledge",
+    "title": "后端知识地图",
+    "desc": "分领域查阅后端知识，做例题并即时核对答案。",
+    "topics": [
+      "backend",
+      "github-pages",
+      "interactive-learning"
+    ]
+  },
+  {
+    "category": "后端与架构",
+    "name": "architect-exam-learning",
+    "title": "系统架构设计师备考",
+    "desc": "结合知识图谱、音频讲解和复习页准备架构师考试。",
+    "topics": [
+      "exam-preparation",
+      "github-pages",
+      "software-architecture"
+    ]
+  },
+  {
+    "category": "移动开发",
+    "name": "ios-learning-road",
+    "title": "iOS 开发成长之路",
+    "desc": "从语言基础、进阶开发到应用架构，分阶段学习 iOS。",
+    "topics": [
+      "github-pages",
+      "interactive-learning",
+      "ios",
+      "mobile-development"
+    ]
+  },
+  {
+    "category": "移动开发",
+    "name": "android-interactive-learning",
+    "title": "Android 开发知识地图",
+    "desc": "按知识领域学习 Android，完成判题后安排复习。",
+    "topics": [
+      "android",
+      "github-pages",
+      "interactive-learning"
+    ]
+  },
+  {
+    "category": "AI 与大模型",
+    "name": "llm-interview-map",
+    "title": "AI Agent 与 AI 工程化",
+    "desc": "通过七关练习，从基础概念走向智能体应用与综合项目。",
+    "topics": [
+      "ai-agents",
+      "github-pages",
+      "interactive-learning",
+      "llm"
+    ]
+  },
+  {
+    "category": "AI 与大模型",
+    "name": "llm-interview-learning-site",
+    "title": "大模型算法岗备考",
+    "desc": "从基础概念入手，用交互练习准备大模型算法面试。",
+    "topics": [
+      "github-pages",
+      "interview-preparation",
+      "llm",
+      "machine-learning"
+    ]
+  },
+  {
+    "category": "AI 与大模型",
+    "name": "llm-interview-notes",
+    "title": "AI 应用工程师面试笔记",
+    "desc": "面向后端转型者，复盘 LLM 应用、系统设计和工程实践。",
+    "topics": [
+      "github-pages",
+      "interview-preparation",
+      "llm",
+      "system-design"
+    ]
+  },
+  {
+    "category": "经济与决策",
+    "name": "economics-learning-site",
+    "title": "经济学自学站",
+    "desc": "按知识地图自学经济学，逐个理解概念之间的关系。",
+    "topics": [
+      "economics",
+      "github-pages",
+      "interactive-learning"
+    ]
+  },
+  {
+    "category": "经济与决策",
+    "name": "finance-panorama",
+    "title": "金融学全景",
+    "desc": "用思维导图梳理金融学知识，再按模块练习。",
+    "topics": [
+      "finance",
+      "github-pages",
+      "interactive-learning"
+    ]
+  },
+  {
+    "category": "经济与决策",
+    "name": "game-theory-interactive",
+    "title": "博弈论",
+    "desc": "通过交互动画与例题理解策略选择和博弈结果。",
+    "topics": [
+      "game-theory",
+      "github-pages",
+      "interactive-learning"
+    ]
+  },
+  {
+    "category": "心理与系统思维",
+    "name": "psychology-knowledge",
+    "title": "心理学知识地图",
+    "desc": "结合时间线浏览心理学概念与发展脉络。",
+    "topics": [
+      "github-pages",
+      "interactive-learning",
+      "psychology"
+    ]
+  },
+  {
+    "category": "心理与系统思维",
+    "name": "systems-theory-site",
+    "title": "系统论",
+    "desc": "从系统思维入门，沿知识地图理解复杂系统。",
+    "topics": [
+      "complexity",
+      "github-pages",
+      "interactive-learning",
+      "systems-thinking"
+    ]
+  }
+]
